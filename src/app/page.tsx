@@ -3,6 +3,37 @@
 import Image from 'next/image';
 import Contact from './contact';
 import Skills from './skills';
+import { ReactNode } from 'react';
+
+interface LinkProps {
+  href: string;
+  children: ReactNode;
+}
+
+interface SectionProps {
+  title: string;
+  children: ReactNode;
+}
+
+interface TimelineItemProps {
+  title: string;
+  subtitle: string;
+  meta: string;
+}
+
+interface ExperienceItemProps {
+  role: string;
+  org: string;
+  time: string;
+  points: string[];
+}
+
+interface ProjectCardProps {
+  title: string;
+  tech: string;
+  desc: string;
+  link: string;
+}
 
 export default function Home() {
   return (
@@ -170,7 +201,7 @@ export default function Home() {
 
 /* ================= COMPONENTS ================= */
 
-function NavLink({ href, children }: any) {
+function NavLink({ href, children }: LinkProps) {
   return (
     <a
       href={href}
@@ -182,7 +213,7 @@ function NavLink({ href, children }: any) {
   );
 }
 
-function PrimaryButton({ href, children }: any) {
+function PrimaryButton({ href, children }: LinkProps) {
   return (
     <a
       href={href}
@@ -193,7 +224,7 @@ function PrimaryButton({ href, children }: any) {
   );
 }
 
-function SecondaryButton({ href, children }: any) {
+function SecondaryButton({ href, children }: LinkProps) {
   return (
     <a
       href={href}
@@ -204,7 +235,7 @@ function SecondaryButton({ href, children }: any) {
   );
 }
 
-function GlassSection({ title, children }: any) {
+function GlassSection({ title, children }: SectionProps) {
   return (
     <section className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
@@ -217,7 +248,7 @@ function GlassSection({ title, children }: any) {
   );
 }
 
-function TimelineItem({ title, subtitle, meta }: any) {
+function TimelineItem({ title, subtitle, meta }: TimelineItemProps) {
   return (
     <div>
       <h3 className="font-semibold text-lg">{title}</h3>
@@ -227,7 +258,7 @@ function TimelineItem({ title, subtitle, meta }: any) {
   );
 }
 
-function ExperienceItem({ role, org, time, points }: any) {
+function ExperienceItem({ role, org, time, points }: ExperienceItemProps) {
   return (
     <div>
       <h3 className="font-semibold text-lg">
@@ -243,7 +274,7 @@ function ExperienceItem({ role, org, time, points }: any) {
   );
 }
 
-function ProjectCard({ title, tech, desc, link }: any) {
+function ProjectCard({ title, tech, desc, link }: ProjectCardProps) {
   return (
     <div className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:-translate-y-2 transition">
       <h3 className="text-xl font-semibold">{title}</h3>
