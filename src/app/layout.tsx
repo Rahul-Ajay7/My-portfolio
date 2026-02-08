@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://rahul-a-dev.vercel.app'),
+
   title: {
     default: 'Rahul A | Software Developer & ML Engineer',
     template: '%s | Rahul A',
@@ -22,7 +24,6 @@ export const metadata: Metadata = {
   ],
 
   authors: [{ name: 'Rahul A' }],
-
   creator: 'Rahul A',
 
   icons: {
@@ -33,14 +34,14 @@ export const metadata: Metadata = {
     title: 'Rahul A | Software Developer & ML Engineer',
     description:
       'Portfolio of Rahul A — Computer Science undergraduate working in Full Stack Development and Machine Learning.',
-    url: 'https://your-vercel-url.vercel.app',
+    url: 'https://rahul-a-dev.vercel.app',
     siteName: 'Rahul A Portfolio',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.png', // ✅ NOW CORRECT
         width: 1200,
         height: 630,
-        alt: 'Rahul A Portfolio Preview',
+        alt: 'Rahul A Portfolio',
       },
     ],
     locale: 'en_IN',
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     title: 'Rahul A | Software Developer & ML Engineer',
     description:
       'Computer Science undergraduate | Full Stack | Machine Learning | AI',
-    images: ['/og-image.png'],
+    images: ['/og-image.png'], // ✅
   },
 
   robots: {
