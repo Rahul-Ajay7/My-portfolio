@@ -1,29 +1,74 @@
-import type { Metadata } from "next";
-
-import "./globals.css";
-
-
+import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "My-Portfolio",
-  description: "Created by Rahul A",
+  title: {
+    default: 'Rahul A | Software Developer & ML Engineer',
+    template: '%s | Rahul A',
+  },
+
+  description:
+    'Rahul A is a Computer Science undergraduate specializing in Full Stack Development and Machine Learning. Experienced in Next.js, React, Firebase, CNNs, and Vision Transformers.',
+
+  keywords: [
+    'Rahul A',
+    'Software Developer',
+    'Full Stack Developer',
+    'Machine Learning Engineer',
+    'Next.js Portfolio',
+    'React Developer',
+    'AI Engineer',
+    'Computer Science Student',
+  ],
+
+  authors: [{ name: 'Rahul A' }],
+
+  creator: 'Rahul A',
+
   icons: {
-    icon: "/my-photo.jpg",
+    icon: '/my-photo.jpg',
+  },
+
+  openGraph: {
+    title: 'Rahul A | Software Developer & ML Engineer',
+    description:
+      'Portfolio of Rahul A — Computer Science undergraduate working in Full Stack Development and Machine Learning.',
+    url: 'https://your-vercel-url.vercel.app',
+    siteName: 'Rahul A Portfolio',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Rahul A Portfolio Preview',
+      },
+    ],
+    locale: 'en_IN',
+    type: 'website',
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Rahul A | Software Developer & ML Engineer',
+    description:
+      'Computer Science undergraduate | Full Stack | Machine Learning | AI',
+    images: ['/og-image.png'],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
-
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
-      <body
-       
-      >
+      <body className="bg-black text-white antialiased">
         {children}
       </body>
     </html>
