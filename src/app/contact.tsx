@@ -99,7 +99,7 @@ export default function Contact() {
             className="text-green-400 text-center"
             aria-live="polite"
           >
-            ✅ Thank you! I&apos;ll get back to you soon.
+            Thank you! I&apos;ll get back to you soon.
           </motion.p>
         )}
       </motion.form>
