@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     siteName: 'Rahul A Portfolio',
     images: [
       {
-        url: '/og-image.png', // ✅ NOW CORRECT
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Rahul A Portfolio',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: 'Rahul A | Software Developer & ML Engineer',
     description:
       'Computer Science undergraduate | Full Stack | Machine Learning | AI',
-    images: ['/og-image.png'], // ✅
+    images: ['/og-image.png'], 
   },
 
   robots: {

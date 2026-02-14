@@ -79,7 +79,7 @@ export default function Home() {
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <PrimaryButton href="/Resume%20Updated.pdf">
+              <PrimaryButton href="/Resume.pdf">
                 Download Resume
               </PrimaryButton>
               <SecondaryButton href="#projects">
