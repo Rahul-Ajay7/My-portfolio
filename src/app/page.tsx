@@ -1,14 +1,27 @@
 'use client';
 
 import Image from 'next/image';
-import { ReactNode, useState } from 'react';
-import { motion } from 'framer-motion';
+import { ReactNode, useEffect, useState } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import Contact from './contact';
 import Skills from './skills';
+import {
+  BackToTop,
+  Counter,
+  ScrollProgress,
+  Spotlight,
+  Typewriter,
+} from './effects';
 
 /* ================= DATA ================= */
 
 const NAV_LINKS = [
+  { label: 'About', href: '#about' },
   { label: 'Education', href: '#education' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
@@ -22,12 +35,24 @@ const SOCIALS = {
   email: 'mailto:rahul2005arch@gmail.com',
 };
 
+const TYPED_ROLES = [
+  'full-stack web apps',
+  'deep learning models',
+  'IoT prototypes',
+  'clean user interfaces',
+];
+
+const STATS: { value: number; suffix?: string; label: string }[] = [
+  { value: 4, suffix: '+', label: 'Projects Built' },
+  { value: 20, suffix: '+', label: 'Technologies' },
+  { value: 2, label: 'Leadership Roles' },
+];
+
 const EDUCATION = [
   {
     title: 'College of Engineering Trivandrum (CET)',
     subtitle: 'B.Tech in Computer Science and Engineering',
     time: '2023 – Present',
-    meta: 'CGPA: 9.14 (up to S4)',
   },
   {
     title: 'St. Antony’s Public School (CBSE)',
@@ -102,11 +127,41 @@ const PROJECTS = [
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-hidden text-white">
-      {/* Ambient background glow */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(168,85,247,0.16),transparent)]" />
+      {/* Ambient background */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(168,85,247,0.16),transparent)]" />
+      <div className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px]" />
+
+      <ScrollProgress />
+      <Spotlight />
+      <BackToTop />
 
       <Navbar />
       <Hero />
+      <StatsStrip />
+
+      <Section id="about" eyebrow="Who I am" title="About">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="space-y-5 leading-relaxed text-gray-400">
+            <p>
+              I&apos;m a Computer Science undergraduate at the College of
+              Engineering Trivandrum who likes living on both sides of the
+              stack — shipping polished web apps one week and training
+              medical-imaging models the next.
+            </p>
+            <p>
+              Right now I&apos;m a Deep Learning Intern at DiceMed, working on
+              CNNs and Vision Transformers for oral cancer and neonatal
+              jaundice detection. On campus, I lead the Build Club as General
+              Secretary, mentoring students in embedded systems and IoT.
+            </p>
+            <p>
+              I care about clean architecture, readable code, and software
+              that actually solves a problem for someone.
+            </p>
+          </div>
+          <TerminalCard />
+        </div>
+      </Section>
 
       <Section id="education" eyebrow="Background" title="Education">
         <div className="space-y-10 border-l border-white/10 pl-8">
@@ -143,6 +198,25 @@ export default function Home() {
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+
+  useEffect(() => {
+    const sections = NAV_LINKS.map((link) =>
+      document.querySelector(link.href)
+    ).filter((el): el is Element => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#060609]/70 backdrop-blur-xl">
@@ -157,7 +231,9 @@ function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-gray-400 transition-colors hover:text-white"
+              className={`text-sm transition-colors hover:text-white ${
+                active === link.href ? 'text-purple-300' : 'text-gray-400'
+              }`}
             >
               {link.label}
             </a>
@@ -238,7 +314,7 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="top" className="px-6 pb-24 pt-36">
+    <section id="top" className="px-6 pb-20 pt-36">
       <div className="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1.4fr_1fr]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -246,7 +322,10 @@ function Hero() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-400/10 px-4 py-1.5 text-xs font-medium text-purple-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-purple-400 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-purple-400" />
+            </span>
             Open to internships & collaborations
           </p>
 
@@ -254,16 +333,14 @@ function Hero() {
             Rahul <span className="text-purple-400">A</span>
           </h1>
 
-          <p className="mt-4 text-xl text-gray-300">
-            Software Developer · AI/ML Enthusiast
+          <p className="mt-5 text-xl text-gray-300 sm:text-2xl">
+            I build <Typewriter words={TYPED_ROLES} />
           </p>
 
-          <p className="mt-6 max-w-2xl leading-relaxed text-gray-400">
-            Computer Science undergraduate with hands-on experience in Full
-            Stack Development and Machine Learning through internships,
-            academic work, and personal projects. I enjoy building clean,
-            reliable software and exploring how deep learning can solve
-            real-world problems.
+          <p className="mt-5 max-w-2xl leading-relaxed text-gray-400">
+            Software developer and AI/ML enthusiast — turning ideas into
+            reliable products across the web, deep learning, and embedded
+            hardware.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-400">
@@ -323,11 +400,77 @@ function Hero() {
   );
 }
 
+function StatsStrip() {
+  return (
+    <section className="border-y border-white/10 bg-white/[0.02] px-6 py-10">
+      <div className="mx-auto grid max-w-6xl grid-cols-3 gap-8 text-center">
+        {STATS.map((stat) => (
+          <div key={stat.label}>
+            <p className="text-3xl font-bold text-white sm:text-4xl">
+              <Counter to={stat.value} suffix={stat.suffix ?? ''} />
+            </p>
+            <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gray-500">
+              {stat.label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function TerminalCard() {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b12] shadow-2xl">
+      <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
+        <span className="h-3 w-3 rounded-full bg-red-500/70" />
+        <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
+        <span className="h-3 w-3 rounded-full bg-green-500/70" />
+        <span className="ml-3 text-xs text-gray-500">rahul@portfolio — zsh</span>
+      </div>
+      <div className="space-y-4 p-6 font-mono text-sm leading-relaxed">
+        <TerminalLine cmd="whoami" out="Rahul A — CS undergrad @ CET Trivandrum" />
+        <TerminalLine cmd="cat focus.txt" out="Full Stack · Deep Learning · Embedded & IoT" />
+        <TerminalLine
+          cmd="ls highlights/"
+          out="dicemed-internship/  build-club-gensec/  iedc-cet/"
+        />
+        <div>
+          <Prompt cmd="status" />
+          <p className="mt-1 text-gray-400">
+            Open to internships & collaborations
+            <span className="caret-block" aria-hidden="true" />
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Prompt({ cmd }: { cmd: string }) {
+  return (
+    <p>
+      <span className="text-green-400">➜</span>{' '}
+      <span className="text-purple-300">~</span>{' '}
+      <span className="text-gray-200">{cmd}</span>
+    </p>
+  );
+}
+
+function TerminalLine({ cmd, out }: { cmd: string; out: string }) {
+  return (
+    <div>
+      <Prompt cmd={cmd} />
+      <p className="mt-1 text-gray-400">{out}</p>
+    </div>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-white/10 px-6 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-gray-500 sm:flex-row">
-        <p>© {new Date().getFullYear()} Rahul A. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Rahul A · Designed & built from scratch</p>
         <div className="flex items-center gap-5">
           <a
             href={SOCIALS.github}
@@ -414,7 +557,7 @@ function TimelineItem({
   title: string;
   subtitle: string;
   time: string;
-  meta: string;
+  meta?: string;
 }) {
   return (
     <div className="relative">
@@ -424,7 +567,7 @@ function TimelineItem({
       </p>
       <h3 className="mt-1 text-lg font-semibold text-white">{title}</h3>
       <p className="mt-1 text-gray-300">{subtitle}</p>
-      <p className="mt-1 text-sm text-gray-500">{meta}</p>
+      {meta && <p className="mt-1 text-sm text-gray-500">{meta}</p>}
     </div>
   );
 }
@@ -473,12 +616,37 @@ function ProjectCard({
   desc: string;
   link: string;
 }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [6, -6]), {
+    stiffness: 200,
+    damping: 20,
+  });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-6, 6]), {
+    stiffness: 200,
+    damping: 20,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   return (
-    <a
+    <motion.a
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/[0.05]"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ rotateX, rotateY, transformPerspective: 900 }}
+      className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-purple-400/40 hover:bg-white/[0.05]"
     >
       <div className="flex items-start justify-between gap-4">
         <h3 className="text-lg font-semibold text-white">{title}</h3>
@@ -497,7 +665,7 @@ function ProjectCard({
           </span>
         ))}
       </div>
-    </a>
+    </motion.a>
   );
 }
 

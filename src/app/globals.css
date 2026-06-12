@@ -25,6 +25,42 @@ body {
   color: #ffffff;
 }
 
+/* Blinking cursors for typewriter and terminal */
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.1em;
+  background: #c084fc;
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+.caret-block {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 5px;
+  vertical-align: -0.15em;
+  background: #c084fc;
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+/* Faint blueprint grid that fades out towards the bottom */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black, transparent);
+}
+
 /* Subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
