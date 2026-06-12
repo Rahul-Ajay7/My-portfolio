@@ -1,50 +1,64 @@
 'use client';
 
+import { motion } from 'framer-motion';
+
+const SKILLS: Record<string, string[]> = {
+  'Programming Languages': ['C', 'Java', 'Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS'],
+  'Web & Frameworks': ['React.js', 'Next.js', 'Node.js', 'Firebase', 'Tailwind CSS'],
+  'Machine Learning & AI': [
+    'Supervised Learning',
+    'Neural Networks',
+    'CNN',
+    'Vision Transformers (ViT)',
+    'Scikit-learn',
+    'TensorFlow',
+  ],
+  'Databases & Tools': ['MongoDB', 'Git', 'GitHub', 'Linux', 'VS Code'],
+  'Embedded Systems / IoT': ['Arduino', 'ESP32', 'Motion Sensors', 'Micromouse'],
+};
+
 export default function Skills() {
-  const skills = {
-    'Programming Languages': ['C', 'Java', 'Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS'],
-    'Web & Frameworks': ['React.js', 'Next.js', 'Node.js', 'Firebase', 'Tailwind CSS'],
-    'Machine Learning & AI': [
-      'Supervised Learning',
-      'Neural Networks',
-      'CNN',
-      'Vision Transformers (ViT)',
-      'Scikit-learn',
-      'TensorFlow',
-    ],
-    'Databases & Tools': ['MongoDB', 'Git', 'GitHub', 'Linux', 'VS Code'],
-    'Embedded Systems / IoT': ['Arduino', 'ESP32', 'Motion Sensors', 'Micromouse'],
-  };
-
   return (
-    <section className="py-24 px-6 relative">
-      
-      <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent pointer-events-none" />
+    <section id="skills" className="scroll-mt-24 px-6 py-20">
+      <div className="mx-auto max-w-6xl">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-purple-400">
+            What I work with
+          </p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            Skills
+          </h2>
+        </motion.div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <h2 className="text-4xl font-bold text-center mb-16">Skills</h2>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {Object.entries(skills).map(([category, items]) => (
-            <div
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {Object.entries(SKILLS).map(([category, items], index) => (
+            <motion.div
               key={category}
-              className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:-translate-y-1 transition"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, delay: index * 0.06, ease: 'easeOut' }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-purple-400/30"
             >
-              <h3 className="text-lg font-semibold text-purple-400 mb-4">
+              <h3 className="mb-4 text-base font-semibold text-purple-300">
                 {category}
               </h3>
-
               <div className="flex flex-wrap gap-2">
                 {items.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1 text-sm rounded-full bg-black/40 border border-white/10 text-gray-300 hover:bg-purple-500 hover:text-white transition"
+                    className="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs text-gray-300"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
